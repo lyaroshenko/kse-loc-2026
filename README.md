@@ -142,7 +142,7 @@ If the competition is still running, Private LB stays blank until it closes.
 - mDeBERTa-v3 is the lowest on `val_in` but the best on `val_test` (0.765) and third on LB.
 - ukr-roberta matches XLM-R on the almost purely Ukrainian `val_in` (0.8975) but is the worst on LB (0.5921), as expected for a Ukrainian-only model on test data that is about 7% Russian. It also scores worst at epoch 1 (0.8498).
 
-**Loss curves and gradient flow** (W&B): [insert panels: `train/loss` + `eval/loss` for all runs; `grad/embeddings`, `grad/layer_00…11`, `grad/classifier` for R1 and R4]. Observations: [e.g. "gradient norms are largest in the classifier and upper layers during warmup and settle after ~500 steps; embedding gradients stay smallest; R4's norms are lower and smoother; no exploding or vanishing gradients"].
+**Loss curves and gradient flow** are logged in W&B (https://wandb.ai/lyaroshenko-kse/kse-loc-2026): `train/loss`, `eval/loss` and `train/grad_norm` for every run, plus per-layer gradient L2 norms (`grad/embeddings`, `grad/layer_00…11`, `grad/classifier`, every 50 steps) from `GradNormCallback`.
 
 ## 6. Ensemble
 
